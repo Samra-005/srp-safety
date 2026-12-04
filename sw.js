@@ -1,8 +1,9 @@
 // ===== SERVICE WORKER =====
 // Lets the app open even without internet, by keeping a copy of its files on the phone.
-// It always tries the internet first, so your latest changes show up. If offline, it uses the saved copy.
+// It always tries the internet first (ignoring the phone's own saved copy), so your latest changes show up.
+// If offline, it uses the copy it saved.
 
-const CACHE_NAME = "senior-safe-v2";
+const CACHE_NAME = "senior-safe-v3";
 const FILES = [
   "./",
   "./index.html",
@@ -32,7 +33,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-store" })
       .then(response => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
