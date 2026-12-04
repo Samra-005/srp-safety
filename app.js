@@ -33,6 +33,20 @@ document.getElementById("checkLinkBtn").addEventListener("click", () => {
     "</div>";
 });
 
+// ---------- Check a Message ----------
+document.getElementById("checkMessageBtn").addEventListener("click", () => {
+  const result = checkMessage(document.getElementById("messageInput").value);
+  const reasons = result.reasons.map(r => "<li>" + escapeHtml(r) + "</li>").join("");
+  const icon = result.level === "safe" ? "✅" : result.level === "caution" ? "⚠️" : "⛔";
+
+  document.getElementById("messageResult").innerHTML =
+    '<div class="result ' + result.level + '">' +
+      "<h3>" + icon + " " + escapeHtml(result.title) + "</h3>" +
+      "<ul>" + reasons + "</ul>" +
+      (result.advice ? "<p><strong>" + escapeHtml(result.advice) + "</strong></p>" : "") +
+    "</div>";
+});
+
 // ---------- Trusted Contacts ----------
 function renderContacts() {
   const list = loadContacts();
