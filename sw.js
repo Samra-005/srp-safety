@@ -10,6 +10,7 @@ const FILES = [
   "./style.css",
   "./app.js",
   "./linkchecker.js",
+  "./messagechecker.js",
   "./contacts.js",
   "./manifest.json",
   "./icon-192.png",
