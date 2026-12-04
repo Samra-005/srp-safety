@@ -123,3 +123,57 @@ document.getElementById("smallerBtn").addEventListener("click", () => {
   applyTextSize();
 });
 applyTextSize();
+
+// ---------- Ask my family ----------
+// After a risky result, show buttons that open WhatsApp with the message ready to send.
+const askData = {};
+
+function buildFamilyMessage(kind, text) {
+  const what = kind === "link" ? "this link" : "this message";
+  return "Hello, I received " + what + " and I am not sure if it is safe. " +
+         "Can you please check it for me before I do anything?\n\n" + text.slice(0, 500);
+}
+
+function addAskFamily(boxId, kind, text, level) {
+  if (level === "safe" || text.trim() === "") return;
+  askData[boxId] = { kind: kind, text: text };
+
+  const contacts = loadContacts().slice(0, 3);
+  let html = '<div class="ask-family"><h3>Not sure? Ask your family</h3>';
+  contacts.forEach((c, i) => {
+    html += '<button class="ask-btn" data-box="' + boxId + '" data-index="' + i + '">💬 Send to ' + escapeHtml(c.name) + "</button>";
+  });
+  html += '<button class="ask-btn secondary" data-box="' + boxId + '" data-index="-1">💬 Ask someone else on WhatsApp</button></div>';
+
+  document.getElementById(boxId).insertAdjacentHTML("beforeend", html);
+}
+
+// Runs after the checks above, because it is added later
+document.getElementById("checkLinkBtn").addEventListener("click", () => {
+  const text = document.getElementById("linkInput").value;
+  addAskFamily("linkResult", "link", text, checkLink(text).level);
+});
+document.getElementById("checkMessageBtn").addEventListener("click", () => {
+  const text = document.getElementById("messageInput").value;
+  addAskFamily("messageResult", "message", text, checkMessage(text).level);
+});
+
+// When an "Ask" button is tapped, open WhatsApp with the message filled in
+document.addEventListener("click", event => {
+  const btn = event.target.closest(".ask-btn");
+  if (!btn) return;
+  const data = askData[btn.dataset.box];
+  if (!data) return;
+
+  const message = encodeURIComponent(buildFamilyMessage(data.kind, data.text));
+  const index = Number(btn.dataset.index);
+  let url = "https://wa.me/?text=" + message;   // opens WhatsApp so you pick the person
+
+  if (index >= 0) {
+    const contact = loadContacts()[index];
+    if (contact) {
+      url = "https://wa.me/91" + cleanNumber(contact.number) + "?text=" + message;  // 91 = India
+    }
+  }
+  window.open(url, "_blank");
+});

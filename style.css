@@ -143,3 +143,27 @@ footer {
   color: #fff;
   text-decoration: none;
 }
+
+/* ===== "Ask my family" box ===== */
+.ask-family {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border: 3px dashed #2d4a43;
+  border-radius: 16px;
+  background: #fff;
+}
+.ask-family h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+.ask-btn {
+  display: block;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 3px solid #1b7f3b;
+  border-radius: 14px;
+  background: #1b7f3b;
+  color: #fff;
+  cursor: pointer;
+}
+.ask-btn.secondary { background: #fff; color: #1b7f3b; }

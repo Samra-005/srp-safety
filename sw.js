@@ -3,7 +3,7 @@
 // It always tries the internet first (ignoring the phone's own saved copy), so your latest changes show up.
 // If offline, it uses the copy it saved.
 
-const CACHE_NAME = "senior-safe-v4";
+const CACHE_NAME = "senior-safe-v5";
 const FILES = [
   "./",
   "./index.html",
