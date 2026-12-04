@@ -43,7 +43,10 @@ function renderContacts() {
   }
   ul.innerHTML = list.map((c, i) =>
     "<li><span><strong>" + escapeHtml(c.name) + "</strong><br>" + escapeHtml(c.number) + "</span>" +
-    '<button class="delete-btn" data-index="' + i + '">Delete</button></li>'
+    '<span class="contact-actions">' +
+      '<a class="call-btn" href="tel:' + c.number.replace(/[^0-9+]/g, "") + '">Call</a>' +
+      '<button class="delete-btn" data-index="' + i + '">Delete</button>' +
+    "</span></li>"
   ).join("");
 
   ul.querySelectorAll(".delete-btn").forEach(btn => {
@@ -87,3 +90,22 @@ document.getElementById("checkNumberBtn").addEventListener("click", () => {
 });
 
 renderContacts();
+
+// ---------- Text size (remembered on the phone) ----------
+let textSize = 22;
+try { textSize = Number(localStorage.getItem("seniorSafeTextSize")) || 22; } catch (e) {}
+
+function applyTextSize() {
+  document.documentElement.style.setProperty("--base-size", textSize + "px");
+  try { localStorage.setItem("seniorSafeTextSize", textSize); } catch (e) {}
+}
+
+document.getElementById("biggerBtn").addEventListener("click", () => {
+  textSize = Math.min(textSize + 2, 30);
+  applyTextSize();
+});
+document.getElementById("smallerBtn").addEventListener("click", () => {
+  textSize = Math.max(textSize - 2, 18);
+  applyTextSize();
+});
+applyTextSize();

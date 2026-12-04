@@ -4,7 +4,7 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 22px;
+  font-size: var(--base-size, 22px);
   line-height: 1.5;
   color: #111;
   background: #fdfaf3;
@@ -110,4 +110,31 @@ footer {
   padding: 20px 16px 40px;
   font-size: 18px;
   color: #333;
+}
+
+/* ===== Text size buttons ===== */
+.size-controls { margin-top: 10px; font-size: 18px; }
+.size-controls button {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 6px 16px;
+  margin-left: 8px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ===== Call button for trusted contacts ===== */
+.contact-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.call-btn {
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 14px;
+  border: 2px solid #1b7f3b;
+  border-radius: 10px;
+  background: #1b7f3b;
+  color: #fff;
+  text-decoration: none;
 }
