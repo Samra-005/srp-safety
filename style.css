@@ -61,13 +61,14 @@ h3 { font-size: 1.1rem; margin: 1.3rem 0 0.4rem; }
 }
 
 /* ===== Text boxes ===== */
-input[type="text"], input[type="tel"] {
+input[type="text"], input[type="tel"], textarea {
   width: 100%;
   font-size: 1rem;
   padding: 0.7rem;
   margin: 0.4rem 0;
   border: 3px solid #555;
   border-radius: 12px;
+  font-family: inherit;
 }
 
 /* ===== Result cards (green / amber / red) ===== */
@@ -141,16 +142,4 @@ footer {
   background: #1b7f3b;
   color: #fff;
   text-decoration: none;
-}
-
-
-/* ===== Big text box for pasting messages ===== */
-textarea {
-  width: 100%;
-  font-size: 1rem;
-  padding: 0.7rem;
-  margin: 0.4rem 0;
-  border: 3px solid #555;
-  border-radius: 12px;
-  font-family: inherit;
 }
