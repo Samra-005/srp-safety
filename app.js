@@ -101,11 +101,11 @@ function applyTextSize() {
 }
 
 document.getElementById("biggerBtn").addEventListener("click", () => {
-  textSize = Math.min(textSize + 2, 30);
+  textSize = Math.min(textSize + 4, 34);
   applyTextSize();
 });
 document.getElementById("smallerBtn").addEventListener("click", () => {
-  textSize = Math.max(textSize - 2, 18);
+  textSize = Math.max(textSize - 4, 18);
   applyTextSize();
 });
 applyTextSize();

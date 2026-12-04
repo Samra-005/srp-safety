@@ -2,7 +2,7 @@
 // Lets the app open even without internet, by keeping a copy of its files on the phone.
 // It always tries the internet first, so your latest changes show up. If offline, it uses the saved copy.
 
-const CACHE_NAME = "senior-safe-v1";
+const CACHE_NAME = "senior-safe-v2";
 const FILES = [
   "./",
   "./index.html",
