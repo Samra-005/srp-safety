@@ -1,0 +1,89 @@
+// ===== APP: connects the screens to the link checker and contacts =====
+
+// ---------- Moving between screens ----------
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+  if (id === "contacts") renderContacts();
+}
+
+document.querySelectorAll("[data-go]").forEach(btn => {
+  btn.addEventListener("click", () => showScreen(btn.dataset.go));
+});
+
+// Safe way to show text (prevents anything typed from being treated as code)
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ---------- Check a Link ----------
+document.getElementById("checkLinkBtn").addEventListener("click", () => {
+  const result = checkLink(document.getElementById("linkInput").value);
+  const reasons = result.reasons.map(r => "<li>" + escapeHtml(r) + "</li>").join("");
+  const icon = result.level === "safe" ? "✅" : result.level === "caution" ? "⚠️" : "⛔";
+
+  document.getElementById("linkResult").innerHTML =
+    '<div class="result ' + result.level + '">' +
+      "<h3>" + icon + " " + escapeHtml(result.title) + "</h3>" +
+      "<ul>" + reasons + "</ul>" +
+      (result.advice ? "<p><strong>" + escapeHtml(result.advice) + "</strong></p>" : "") +
+    "</div>";
+});
+
+// ---------- Trusted Contacts ----------
+function renderContacts() {
+  const list = loadContacts();
+  const ul = document.getElementById("contactList");
+  if (list.length === 0) {
+    ul.innerHTML = "<li>No contacts saved yet.</li>";
+    return;
+  }
+  ul.innerHTML = list.map((c, i) =>
+    "<li><span><strong>" + escapeHtml(c.name) + "</strong><br>" + escapeHtml(c.number) + "</span>" +
+    '<button class="delete-btn" data-index="' + i + '">Delete</button></li>'
+  ).join("");
+
+  ul.querySelectorAll(".delete-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      deleteContact(Number(btn.dataset.index));
+      renderContacts();
+    });
+  });
+}
+
+document.getElementById("addContactBtn").addEventListener("click", () => {
+  const nameBox = document.getElementById("contactName");
+  const numberBox = document.getElementById("contactNumber");
+  const result = addContact(nameBox.value, numberBox.value);
+
+  const msg = document.getElementById("contactMessage");
+  msg.textContent = result.message;
+  msg.style.color = result.ok ? "#1b7f3b" : "#b00020";
+
+  if (result.ok) {
+    nameBox.value = "";
+    numberBox.value = "";
+    renderContacts();
+  }
+});
+
+document.getElementById("checkNumberBtn").addEventListener("click", () => {
+  const result = checkNumber(document.getElementById("checkNumberInput").value);
+  const box = document.getElementById("numberResult");
+
+  if (!result.valid) {
+    box.innerHTML = '<div class="result caution"><h3>⚠️ Please type a full 10-digit number</h3></div>';
+  } else if (result.trusted) {
+    box.innerHTML = '<div class="result safe"><h3>✅ Trusted</h3><p>This number belongs to <strong>' +
+      escapeHtml(result.name) + "</strong>, someone you saved.</p></div>";
+  } else {
+    box.innerHTML = '<div class="result caution"><h3>⚠️ Unknown number</h3>' +
+      "<p>This number is not in your trusted list. Do not share your OTP, PIN or bank details. " +
+      "If they ask for money or say it is urgent, hang up and call a family member.</p></div>";
+  }
+});
+
+renderContacts();

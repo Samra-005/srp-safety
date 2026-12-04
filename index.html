@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senior Safe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Senior Safe</h1>
+    <p class="subtitle">Your helper for staying safe on the phone</p>
+  </header>
+
+  <main>
+
+    <!-- HOME SCREEN -->
+    <section id="home" class="screen active">
+      <button class="big-btn" data-go="link">🔗 Check a Link</button>
+      <button class="big-btn" data-go="contacts">👪 My Trusted Contacts</button>
+      <button class="big-btn" data-go="tips">💡 Safety Tips</button>
+    </section>
+
+    <!-- CHECK A LINK SCREEN -->
+    <section id="link" class="screen">
+      <button class="back-btn" data-go="home">← Back</button>
+      <h2>Check a Link</h2>
+      <p>Got a link in a message? Paste it here before you open it.</p>
+      <input type="text" id="linkInput" placeholder="Paste the link here" autocomplete="off">
+      <button class="big-btn primary" id="checkLinkBtn">Check</button>
+      <div id="linkResult"></div>
+    </section>
+
+    <!-- TRUSTED CONTACTS SCREEN -->
+    <section id="contacts" class="screen">
+      <button class="back-btn" data-go="home">← Back</button>
+      <h2>My Trusted Contacts</h2>
+
+      <h3>Add a person you trust</h3>
+      <input type="text" id="contactName" placeholder="Name (e.g. My son Arun)" autocomplete="off">
+      <input type="tel" id="contactNumber" placeholder="Phone number" autocomplete="off">
+      <button class="big-btn primary" id="addContactBtn">Add Contact</button>
+      <p id="contactMessage" class="message"></p>
+
+      <h3>Check a number</h3>
+      <p>Someone calling you? Type their number to see if you know them.</p>
+      <input type="tel" id="checkNumberInput" placeholder="Number that called you" autocomplete="off">
+      <button class="big-btn primary" id="checkNumberBtn">Check Number</button>
+      <div id="numberResult"></div>
+
+      <h3>Saved contacts</h3>
+      <ul id="contactList"></ul>
+    </section>
+
+    <!-- SAFETY TIPS SCREEN -->
+    <section id="tips" class="screen">
+      <button class="back-btn" data-go="home">← Back</button>
+      <h2>Safety Tips</h2>
+      <ul class="tips-list">
+        <li><strong>Never share your OTP.</strong> Not with the bank, not with anyone, not even if they sound official.</li>
+        <li><strong>Banks and officials never ask for your PIN or password</strong> over a call or message.</li>
+        <li><strong>Do not click links from strangers.</strong> If unsure, check the link here first.</li>
+        <li><strong>Be careful with "prize", "lottery" or "free gift" messages.</strong> They are almost always fake.</li>
+        <li><strong>Do not hurry.</strong> Scammers say "urgent" to stop you thinking. Take your time.</li>
+        <li><strong>When in doubt, ask family.</strong> Call someone you trust before you do anything.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>If you have lost money to a scam, call the cybercrime helpline <strong>1930</strong>.</p>
+  </footer>
+
+  <script src="linkchecker.js"></script>
+  <script src="contacts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
