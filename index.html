@@ -30,6 +30,7 @@
     <!-- HOME SCREEN -->
     <section id="home" class="screen active">
       <button class="big-btn" data-go="link">🔗 Check a Link</button>
+      <button class="big-btn" data-go="message">✉️ Check a Message</button>
       <button class="big-btn" data-go="contacts">👪 My Trusted Contacts</button>
       <button class="big-btn" data-go="tips">💡 Safety Tips</button>
     </section>
@@ -44,6 +45,16 @@
       <div id="linkResult"></div>
     </section>
 
+    <!-- CHECK A MESSAGE SCREEN -->
+    <section id="message" class="screen">
+      <button class="back-btn" data-go="home">← Back</button>
+      <h2>Check a Message</h2>
+      <p>Got a strange SMS or WhatsApp message? Paste it here.</p>
+      <textarea id="messageInput" rows="6" placeholder="Paste the message here"></textarea>
+      <button class="big-btn primary" id="checkMessageBtn">Check</button>
+      <div id="messageResult"></div>
+    </section>
+    
     <!-- TRUSTED CONTACTS SCREEN -->
     <section id="contacts" class="screen">
       <button class="back-btn" data-go="home">← Back</button>
@@ -86,6 +97,7 @@
   </footer>
 
   <script src="linkchecker.js"></script>
+  <script src="messagechecker.js"></script>
   <script src="contacts.js"></script>
   <script src="app.js"></script>
   <script>
